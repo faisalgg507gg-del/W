@@ -1,0 +1,22 @@
+{
+  "dependencies": {
+    "fflate": "0.8.2",
+    "wrangler": "^4.176.0"
+  },
+  "devDependencies": {
+    "miniflare": "^4.20260730.0"
+  },
+  "private": true,
+  "scripts": {
+    "build": "node build.mjs",
+    "deploy": "node build.mjs && wrangler deploy",
+    "check": "node setup.mjs check",
+    "test": "node build.mjs && node tests/service.mjs && node tests/runtime.mjs && node tests/page.mjs",
+    "verify:downloads": "node tests/downloads.mjs",
+    "dev": "node build.mjs && wrangler dev --local --port 8937"
+  },
+  "name": "frame-studio-7lm",
+  "engines": {
+    "node": ">=22.13"
+  }
+}
